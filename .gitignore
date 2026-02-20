@@ -1,55 +1,101 @@
-# Prerequisites
-*.d
+#include <stdio.h>
+void num_in_fun(int number, int A);  // // Function prototype (important!)
+int sq (int aa);
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
 
-# Linker output
-*.ilk
-*.map
-*.exp
+int main() {
+    int age = 21; // integer
+    float marks = 88.5;  // decimal input
+    char grade = 'A';   // single charater
+   
+    char F[]= "Usama Abid profile: "; // char array
 
-# Precompiled Headers
-*.gch
-*.pch
+    printf("Age: %d\n", age); // %d means taking integer input
+    printf("Marks: %.3f\n", marks);  // %fn means taking Decimal number input and .3 before f means 3 decimal spaces
+    printf("Grade: %c\n", grade);   // %c means taking char input
+    printf("String : %s\n", F);   // %s means taking string input
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+    
+// function called
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
+int  num1, num2;
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+    printf("Enter first number: ");
+    scanf("%d", &num1);
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
+    printf("Enter second number: ");
+    scanf("%d", &num2);
 
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
+    // Function call
+    num_in_fun(num1, num2);
 
-# debug information files
-*.dwo
+    printf("printed function name instead of calling it: %d\n", num_in_fun);   //prints the address of the function, not a result.
+    printf("basically returned nothing\n");
+
+    // call 2nd function
+    
+    printf("Square of 1t number is :  %d\n", sq(num1));
+
+
+// nested loop to make equilateral triangle.
+   int k=7; // adjust the triangle size/length 
+     for(int i = 0; i <= k; i++) {
+       int j=0; 
+while(j<=2*k){
+    
+    
+     if (j>=(k-i) && j<=(k+i)){
+    printf("*");
+     }
+    else
+    printf(" ");
+j++;
+}
+
+  printf("\n");
+}
+
+//Array
+    int arr[5] = {3 ,7, 2, 9, 4};
+        int L = arr[0];   // Assume first element is largest
+
+    for(int i = 0; i < 5; i++) {  //print the whole array
+        printf("%d \n", arr[i]);
+        if(L<=arr[i])
+        L= arr[i];
+    }
+    printf("%d is  largest in this array.\n",L);
+    
+
+    return 0;
+}
+
+
+   // Function definition
+
+void num_in_fun(int number, int A) { 
+
+    printf("Addition of both numbers is : %d\n", number + A);
+    printf("Subtraction of both numbers is : %d\n", number - A);
+    printf("Multiplication of both numbers is : %d\n", number * A);
+
+    if (A != 0) {
+        printf("Division of both numbers is : %d\n", number / A);
+        printf("Modulus of both numbers is : %d\n", number % A);
+    } else {
+        printf("Division by zero is not allowed.\n");
+    }
+
+    if (number % 2 == 0) {
+        printf("Number is Even\n");
+    } else {
+        printf("Number is Odd\n");
+    }
+
+   //return number+A;   // return value at the end
+}
+ // Function definition
+
+ int sq(int aa){
+return aa*aa ;
+ }
